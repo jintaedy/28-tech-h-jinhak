@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>특성화고에서 대학가기 · 2028학년도 대입</title>
+<title>특성화고에서 대학가기 · 2028학년도 대입 시행계획 기준</title>
 <style>
 :root{--navy:#1b3a66;--blue:#2c5fa8;--sky:#eaf2fb;--ink:#22303f;--sub:#5d6b7a;--line:#e3e7ec;--bg:#f7f5f1;--warm:#fbf3ea;--ok:#2e7d55;--warn:#a35f12;--warn-soft:#fdf1e1}
 *{box-sizing:border-box}
@@ -68,10 +68,12 @@ td.n{text-align:right;white-space:nowrap}
 .empty{padding:30px;text-align:center;color:var(--sub);background:#fff;border:1px dashed var(--line);border-radius:12px}
 .guide h2{font-size:19px;margin:6px 0 10px;color:var(--navy)}
 .guide h3{font-size:16px;margin:22px 0 8px;color:var(--navy)}
-.paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
-.path{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;border-top:4px solid var(--blue)}
-.path:nth-child(2n){border-top-color:#c47a45}.path:nth-child(3n){border-top-color:#6f9a7e}
-.path b{font-size:15px;color:var(--navy)}.path p{margin:6px 0 0;font-size:13.5px;color:var(--sub)}
+.paths{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin:10px 0 6px}
+.path{grid-column:span 2;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;border-top:5px solid var(--blue);box-shadow:0 1px 3px rgba(27,58,102,.06)}
+.path:nth-child(1),.path:nth-child(2){grid-column:span 3}
+.path:nth-child(2){border-top-color:#c47a45}.path:nth-child(3){border-top-color:#6f9a7e}.path:nth-child(4){border-top-color:#b08a4f}.path:nth-child(5){border-top-color:#4a8bc4}
+.path b{font-size:18px;color:var(--navy)}.path p{margin:8px 0 0;font-size:15px;color:var(--sub);line-height:1.6}
+@media (max-width:760px){.paths{grid-template-columns:1fr}.path,.path:nth-child(1),.path:nth-child(2){grid-column:auto}}
 .src{font-size:12.5px;color:var(--sub);margin-top:6px}
 .card{cursor:pointer}
 .card .more,.card .tog{display:none!important}
@@ -107,8 +109,8 @@ footer{text-align:center;color:var(--sub);font-size:12.5px;padding:20px}
 </head>
 <body>
 <header><div class="in">
-  <div><h1>특성화고에서 대학가기 — 2028학년도 대입</h1>
-  <p>특성화고 졸업(예정)자가 지원할 수 있는 대학 전형을 일반대·전문대, 권역별로 정리했습니다.</p></div>
+  <div><h1>특성화고에서 대학가기 — 2028학년도 대입 시행계획 기준</h1>
+  <p>특성화고 특별전형으로 지원할 수 있는 대학전형 정리(일반대·전문대)</p></div>
   <div class="credit"><i>made by Kim JinTaek</i></div>
 </div></header>
 <div class="notice">⚠ 2028학년도 <b>대입전형 시행계획</b>(2026년 4~5월 공표)을 바탕으로 정리한 자료입니다. 모집요강에서 바뀔 수 있으니 지원 전 반드시 각 대학 입학처의 최종 모집요강을 확인하세요.</div>
