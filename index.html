@@ -101,6 +101,7 @@ body.pm #modal{display:block!important;position:static;background:none;padding:0
 body.pm #modal .box{max-height:none;box-shadow:none;border-radius:0;overflow:visible}
 body.pm #modal .ctl{display:none!important}
 body.pm #modal .card .top{position:static}}
+body:not(.offline) .xbtn{display:none!important}
 .xbtn{border:1px solid #8fb08f;background:#eef6ee;color:#2e6b3a;border-radius:8px;padding:7px 11px;font-size:13.5px;cursor:pointer;font-family:inherit}
 footer{text-align:center;color:var(--sub);font-size:12.5px;padding:20px}
 @media (max-width:420px){.grid{grid-template-columns:1fr}input[type=search]{min-width:0;width:100%}}
@@ -139,6 +140,7 @@ footer{text-align:center;color:var(--sub);font-size:12.5px;padding:20px}
 <script src="data/contract.js"></script>
 <!--/DATA-->
 <script>
+if(window.OFFLINE)document.body.classList.add("offline");
 const REGIONS=["서울","경기·인천","강원","대전·세종·충청","광주·전라","대구·경북","부산·울산·경남","제주"];
 const KGK="국거국";
 const READY={univ4:window.UNIV4_READY||[],college:window.COLLEGE_READY||[]};
