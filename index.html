@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>특성화고에서 대학가기 · 2028학년도 대입</title>
+<style>
+:root{--navy:#1b3a66;--blue:#2c5fa8;--sky:#eaf2fb;--ink:#22303f;--sub:#5d6b7a;--line:#e3e7ec;--bg:#f7f5f1;--warm:#fbf3ea;--ok:#2e7d55;--warn:#a35f12;--warn-soft:#fdf1e1}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Pretendard","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;font-size:15px}
+header{background:linear-gradient(120deg,var(--navy),var(--blue));color:#fff;padding:24px 20px 20px}
+header .in{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;gap:6px 20px;align-items:flex-end;justify-content:space-between}
+header h1{margin:0;font-size:23px;letter-spacing:-.3px}
+header p{margin:6px 0 0;color:#d6e3f5;font-size:13.5px}
+header .credit{font-size:12.5px;color:#d6e3f5}
+.notice{background:var(--warn-soft);color:#6e4310;border-bottom:1px solid #f0d9b8;padding:9px 20px;font-size:13px;text-align:center}
+nav.tabs{display:flex;gap:2px;padding:0 16px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;overflow-x:auto;justify-content:center}
+nav.tabs button{border:0;background:none;padding:13px 15px;font-size:15px;color:var(--sub);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;font-family:inherit}
+nav.tabs button.on{color:var(--blue);border-color:var(--blue);font-weight:700}
+main{max-width:1180px;margin:0 auto;padding:18px 16px 60px}
+.panel{display:none}.panel.on{display:block}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.chip{border:1px solid #cfd8e3;background:#fff;border-radius:999px;padding:6px 13px;font-size:13.5px;cursor:pointer;font-family:inherit;color:var(--ink)}
+.chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.chip.kgk{border-color:#d9a679;background:var(--warm)}
+.chip.kgk.on{background:#c47a45;border-color:#c47a45;color:#fff}
+.chip.off{color:#b3bac3;background:#f4f4f4;cursor:not-allowed}
+input[type=search]{border:1px solid #cfd8e3;border-radius:8px;padding:7px 10px;font-size:14px;min-width:220px;font-family:inherit}
+label.tg{font-size:13.5px;color:var(--sub);display:flex;align-items:center;gap:5px;cursor:pointer}
+.btn{border:1px solid #cfd8e3;background:#fff;border-radius:8px;padding:7px 11px;font-size:13.5px;cursor:pointer;font-family:inherit}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:8px 0 12px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 14px;border-left:4px solid var(--blue)}
+.stat:nth-child(2){border-left-color:#c47a45}.stat:nth-child(3){border-left-color:#6f9a7e}.stat:nth-child(4){border-left-color:#b08a4f}
+.stat b{display:block;font-size:21px;color:var(--navy)}.stat span{font-size:12.5px;color:var(--sub)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px;align-items:start}
+.card{--ac:#2c5fa8;--tint:#eef4fb;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 1px 3px rgba(27,58,102,.06);transition:box-shadow .15s}
+.card:hover{box-shadow:0 4px 14px rgba(27,58,102,.12)}
+.card.c0{--ac:#2c5fa8;--tint:#eef4fb}.card.c1{--ac:#c47a45;--tint:#fcf1e6}.card.c2{--ac:#1b3a66;--tint:#e9eef6}.card.c3{--ac:#6f9a7e;--tint:#eef5ef}
+.card.c4{--ac:#4a8bc4;--tint:#edf5fc}.card.c5{--ac:#b08a4f;--tint:#f8f1e4}.card.c6{--ac:#3d6e9e;--tint:#ecf1f7}.card.c7{--ac:#c0868c;--tint:#f9eef0}
+.card.dim{--ac:#a7b0ba;--tint:#f5f6f7;opacity:.92}
+.card .top{background:var(--tint);border-top:5px solid var(--ac);padding:12px 14px;display:flex;gap:11px;align-items:center;cursor:pointer}
+.mono{flex:0 0 42px;height:42px;border-radius:50%;background:var(--ac);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px}
+.card .nm{font-weight:700;font-size:16px;line-height:1.3}
+.card .meta{font-size:12.5px;color:var(--sub)}
+.card .num{margin-left:auto;text-align:right;font-size:12px;color:var(--sub);white-space:nowrap}
+.card .num b{display:block;font-size:19px;color:var(--ac)}
+.tags{display:flex;flex-wrap:wrap;gap:5px;padding:9px 14px 0}
+.tag{font-size:12px;border-radius:6px;padding:2px 8px;background:#eef0f3;color:var(--sub)}
+.tag.ok{background:#e4f2ea;color:var(--ok);font-weight:700}
+.tag.no{background:#f0f1f3;color:#8a929c}
+.tag.blue{background:var(--sky);color:var(--blue)}
+.tag.warm{background:var(--warm);color:#9a5b2c}
+.tag.warn{background:var(--warn-soft);color:var(--warn)}
+.card .brief{padding:8px 14px 12px;font-size:13.5px;color:var(--ink)}
+.card .brief li{margin:2px 0}
+.card .brief ul{margin:0;padding-left:18px}
+.card .more{display:none;padding:2px 14px 14px;border-top:1px dashed var(--line)}
+.card.open .more{display:block}
+.card .tog{display:block;width:100%;border:0;border-top:1px solid var(--line);background:#fff;color:var(--ac);font-weight:600;padding:8px;cursor:pointer;font-family:inherit;font-size:13.5px}
+.jh{margin:12px 0 6px;font-size:14px;color:var(--navy);border-left:3px solid var(--ac);padding-left:8px}
+.jh small{color:var(--sub);font-weight:400}
+table{border-collapse:collapse;width:100%;font-size:13px;background:#fff}
+th,td{border:1px solid var(--line);padding:5px 7px;text-align:left;vertical-align:top}
+th{background:var(--tint);font-weight:600;color:var(--navy);white-space:nowrap}
+td.n{text-align:right;white-space:nowrap}
+.qual{background:#fafbfc;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px}
+.muted{color:var(--sub);font-size:12.5px}
+.empty{padding:30px;text-align:center;color:var(--sub);background:#fff;border:1px dashed var(--line);border-radius:12px}
+.guide h2{font-size:19px;margin:6px 0 10px;color:var(--navy)}
+.guide h3{font-size:16px;margin:22px 0 8px;color:var(--navy)}
+.paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.path{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;border-top:4px solid var(--blue)}
+.path:nth-child(2n){border-top-color:#c47a45}.path:nth-child(3n){border-top-color:#6f9a7e}
+.path b{font-size:15px;color:var(--navy)}.path p{margin:6px 0 0;font-size:13.5px;color:var(--sub)}
+.src{font-size:12.5px;color:var(--sub);margin-top:6px}
+.card{cursor:pointer}
+.card .more,.card .tog{display:none!important}
+#modal{position:fixed;inset:0;background:rgba(20,33,52,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:24px}
+#modal.on{display:flex}
+#modal .box{background:#fff;border-radius:16px;max-width:900px;width:100%;max-height:90vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.3);position:relative}
+#modal .card{box-shadow:none;border:0;cursor:default;opacity:1}
+#modal .card .more{display:block!important;padding:4px 20px 20px;border-top:1px dashed var(--line)}
+#modal .card .top{cursor:default;padding:18px 20px;position:sticky;top:0;z-index:2}
+#modal .card .tags,#modal .card .brief{padding-left:20px;padding-right:20px}
+#modal .mono{flex-basis:52px;height:52px;font-size:20px}
+#modal .card .nm{font-size:20px}
+#modal .ctl{position:absolute;top:12px;right:12px;z-index:3;display:flex;gap:6px}
+#modal .ctl button{border:1px solid #cfd8e3;background:#fff;border-radius:50%;width:34px;height:34px;font-size:15px;cursor:pointer;color:var(--navy)}
+#modal .card .num{margin-right:120px}
+.res h5{margin:10px 0 4px;font-size:13px;color:var(--navy)}
+.res td,.res th{font-size:12px;text-align:center}
+.res td:nth-child(2){text-align:left}
+.res .note{font-size:12px;color:var(--warn);background:var(--warn-soft);padding:6px 8px;border-radius:6px;margin:6px 0}
+.none-sec{margin-bottom:22px}.none-sec h3{color:var(--navy);margin:14px 0 6px}
+@media (max-width:640px){#modal{padding:0}#modal .box{max-height:100vh;height:100vh;border-radius:0}}
+@media print{#modal{display:none!important}.card .more{display:block!important}
+body.pm > *:not(#modal){display:none!important}
+body.pm #modal{display:block!important;position:static;background:none;padding:0}
+body.pm #modal .box{max-height:none;box-shadow:none;border-radius:0;overflow:visible}
+body.pm #modal .ctl{display:none!important}
+body.pm #modal .card .top{position:static}}
+.xbtn{border:1px solid #8fb08f;background:#eef6ee;color:#2e6b3a;border-radius:8px;padding:7px 11px;font-size:13.5px;cursor:pointer;font-family:inherit}
+footer{text-align:center;color:var(--sub);font-size:12.5px;padding:20px}
+@media (max-width:420px){.grid{grid-template-columns:1fr}input[type=search]{min-width:0;width:100%}}
+@media print{nav.tabs,.toolbar,.btn,.tog{display:none!important}.panel{display:none!important}.panel.on{display:block!important}body{background:#fff}.card{break-inside:avoid;box-shadow:none}.card .more{display:block}.grid{grid-template-columns:1fr 1fr}header{background:#fff;color:#000}header p,header .credit{color:#333}}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <div><h1>특성화고에서 대학가기 — 2028학년도 대입</h1>
+  <p>특성화고 졸업(예정)자가 지원할 수 있는 대학 전형을 일반대·전문대, 권역별로 정리했습니다.</p></div>
+  <div class="credit"><i>made by Kim JinTaek</i></div>
+</div></header>
+<div class="notice">⚠ 2028학년도 <b>대입전형 시행계획</b>(2026년 4~5월 공표)을 바탕으로 정리한 자료입니다. 모집요강에서 바뀔 수 있으니 지원 전 반드시 각 대학 입학처의 최종 모집요강을 확인하세요.</div>
+<nav class="tabs" id="tabs">
+  <button data-t="guide" class="on">처음 안내</button>
+  <button data-t="univ4">일반대(4년제)</button>
+  <button data-t="college">전문대</button>
+  <button data-t="contract">조기취업형 계약학과</button>
+  <button data-t="none">특성화고 전형 없는 대학</button>
+  <button data-t="source">자료 출처</button>
+</nav>
+<main>
+  <section class="panel on guide" id="p-guide"></section>
+  <section class="panel" id="p-univ4"></section>
+  <section class="panel" id="p-college"></section>
+  <section class="panel" id="p-contract"></section>
+  <section class="panel" id="p-none"></section>
+  <section class="panel" id="p-source"></section>
+</main>
+<footer><i>made by Kim JinTaek</i></footer>
+<div id="modal"><div class="box"><div class="ctl"><button data-m="prev" title="이전 대학">◀</button><button data-m="next" title="다음 대학">▶</button><button data-m="print" title="이 카드 인쇄">🖨</button><button data-m="close" title="닫기">✕</button></div><div class="mbody"></div></div></div>
+<!--DATA-->
+<script src="data/guide.js"></script>
+<script src="data/univ4.js"></script>
+<script src="data/college.js"></script>
+<script src="data/contract.js"></script>
+<!--/DATA-->
+<script>
+const REGIONS=["서울","경기·인천","강원","대전·세종·충청","광주·전라","대구·경북","부산·울산·경남","제주"];
+const KGK="국거국";
+const READY={univ4:window.UNIV4_READY||[],college:window.COLLEGE_READY||[]};
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+const hl=t=>esc(t).replace(/확인 필요/g,'<span class="tag warn">확인 필요</span>');
+const mono=n=>esc(String(n).replace(/^(국립|한국)/,"").charAt(0));
+document.getElementById("tabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;
+  document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on",x===b));
+  document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("on",p.id==="p-"+b.dataset.t));window.scrollTo(0,0);};
+document.getElementById("p-guide").innerHTML=window.GUIDE_HTML||"";
+document.getElementById("p-source").innerHTML=window.SOURCE_HTML||"";
+const M=document.getElementById("modal");let MCUR=null;
+function openModal(c){MCUR=c;const cl=c.cloneNode(true);cl.classList.add("open");M.querySelector(".mbody").innerHTML="";M.querySelector(".mbody").appendChild(cl);M.classList.add("on");document.body.style.overflow="hidden";M.querySelector(".box").scrollTop=0;}
+function closeModal(){M.classList.remove("on");document.body.style.overflow="";MCUR=null;}
+function stepModal(d){if(!MCUR)return;const all=[...MCUR.parentElement.querySelectorAll(":scope > .card")];const i=all.indexOf(MCUR)+d;if(i>=0&&i<all.length)openModal(all[i]);}
+document.addEventListener("click",e=>{const b=e.target.closest("#modal [data-m]");if(b){const m=b.dataset.m;if(m==="close")closeModal();else if(m==="print"){document.body.classList.add("pm");window.print();setTimeout(()=>document.body.classList.remove("pm"),500);}else stepModal(m==="next"?1:-1);return;}
+ if(e.target===M){closeModal();return;} if(e.target.closest("#modal"))return;
+ const c=e.target.closest(".panel .card");if(c)openModal(c);});
+document.addEventListener("keydown",e=>{if(!M.classList.contains("on"))return;if(e.key==="Escape")closeModal();if(e.key==="ArrowRight")stepModal(1);if(e.key==="ArrowLeft")stepModal(-1);});
+
+function listView(el,kind,data,render,opts){
+  const regs=opts.kgk?[...REGIONS,KGK]:REGIONS;
+  const st={reg:READY[kind][0]||"서울",q:"",only:false};
+  el.innerHTML=`<div class="toolbar">${regs.map(r=>`<button class="chip ${r===KGK?"kgk":""} ${READY[kind].includes(r)?"":"off"}" data-reg="${r}" title="${READY[kind].includes(r)?"":"정리 중"}">${r===KGK?"★ 국거국":r}</button>`).join("")}</div>
+  <div class="toolbar"><input type="search" placeholder="대학명·모집단위 검색"><label class="tg"><input type="checkbox" data-only> 특성화고 대상 전형이 있는 대학만</label>
+  <button class="btn" onclick="window.print()">🖨 이 메뉴 인쇄</button><button class="xbtn" data-x="cur">⬇ 엑셀(현재 권역)</button><button class="xbtn" data-x="all">⬇ 엑셀(전체)</button></div>
+  <div data-sum></div><div data-list></div>`;
+  const inReg=d=>st.reg===KGK?d.국거국:d.권역===st.reg;
+  const draw=()=>{
+    el.querySelectorAll("[data-reg]").forEach(b=>b.classList.toggle("on",b.dataset.reg===st.reg));
+    let rows=data.filter(inReg);
+    if(st.only)rows=rows.filter(d=>d.특성화고전형);
+    if(st.q){const q=st.q.toLowerCase();rows=rows.filter(d=>JSON.stringify(d).toLowerCase().includes(q));}
+    el.querySelector("[data-sum]").innerHTML=opts.summary(data.filter(inReg),st.reg);
+    el.querySelector("[data-list]").innerHTML=rows.length?`<div class="grid">${rows.map((d,i)=>render(d,i)).join("")}</div>`:`<div class="empty">${READY[kind].includes(st.reg)?"조건에 맞는 대학이 없습니다.":"이 권역은 정리 중입니다."}</div>`;
+  };
+  el.querySelector(".toolbar").onclick=e=>{const b=e.target.closest("[data-reg]");if(!b||b.classList.contains("off"))return;st.reg=b.dataset.reg;draw();};
+  el.querySelector("input[type=search]").oninput=e=>{st.q=e.target.value.trim();draw();};
+  el.querySelector("[data-only]").onchange=e=>{st.only=e.target.checked;draw();};
+  el.querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>{const rows=b.dataset.x==="all"?data:data.filter(inReg);opts.excel(rows,b.dataset.x==="all"?"전체":st.reg);});
+  draw();
+}
+const card=(d,i,{num,tags,brief,more})=>`<div class="card c${i%8} ${d.특성화고전형?"":"dim"}">
+  <div class="top"><div class="mono">${mono(d.대학)}</div><div><div class="nm">${esc(d.대학)}</div><div class="meta">${esc(d.시도)}${d.국거국?" · 국가거점국립대":""}</div></div><div class="num">${num||""}</div></div>
+  <div class="tags">${tags}</div><div class="brief">${brief}</div>
+  <div class="more">${more}</div><button class="tog">자세히 보기 ▼</button></div>`;
+
+/* ---------- 엑셀(xlsx) 만들기: 외부 라이브러리 없이 ---------- */
+const XL=(()=>{const T=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;T[n]=c>>>0;}
+ const crc=b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=T[(c^b[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0;};const enc=new TextEncoder();
+ const zip=files=>{const parts=[],cen=[];let off=0;files.forEach(([name,str])=>{const nb=enc.encode(name),db=enc.encode(str),c=crc(db);
+  const h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint32(14,c,true);h.setUint32(18,db.length,true);h.setUint32(22,db.length,true);h.setUint16(26,nb.length,true);
+  parts.push(new Uint8Array(h.buffer),nb,db);const ch=new DataView(new ArrayBuffer(46));ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);ch.setUint16(8,0x0800,true);ch.setUint32(16,c,true);ch.setUint32(20,db.length,true);ch.setUint32(24,db.length,true);ch.setUint16(28,nb.length,true);ch.setUint32(42,off,true);
+  cen.push(new Uint8Array(ch.buffer),nb);off+=30+nb.length+db.length;});const cs=cen.reduce((a,x)=>a+x.length,0);const e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
+  return new Blob([...parts,...cen,new Uint8Array(e.buffer)],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});};
+ const x=v=>String(v??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c])).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,"");
+ const col=i=>{let s="";i++;while(i>0){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26);}return s;};
+ const sheet=rows=>{const w=rows[0].map((_,j)=>Math.min(60,Math.max(8,...rows.map(r=>String(r[j]??"").length*1.6))));
+  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${w.map((v,j)=>`<col min="${j+1}" max="${j+1}" width="${v.toFixed(1)}" customWidth="1"/>`).join("")}</cols><sheetData>${rows.map((r,i)=>`<row r="${i+1}">${r.map((v,j)=>typeof v==="number"?`<c r="${col(j)}${i+1}"${i===0?' s="1"':""}><v>${v}</v></c>`:`<c r="${col(j)}${i+1}" t="inlineStr"${i===0?' s="1"':' s="2"'}><is><t xml:space="preserve">${x(v)}</t></is></c>`).join("")}</row>`).join("")}</sheetData><autoFilter ref="A1:${col(rows[0].length-1)}${rows.length}"/></worksheet>`;};
+ return (fname,sheets)=>{const files=[["[Content_Types].xml",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sheets.map((_,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join("")}</Types>`],
+  ["_rels/.rels",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+  ["xl/workbook.xml",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${sheets.map((s,i)=>`<sheet name="${x(s[0]).slice(0,31)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join("")}</sheets></workbook>`],
+  ["xl/_rels/workbook.xml.rels",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((_,i)=>`<Relationship Id="rId${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join("")}<Relationship Id="rId${sheets.length+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`],
+  ["xl/styles.xml",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="10"/><name val="맑은 고딕"/></font><font><b/><sz val="10"/><color rgb="FFFFFFFF"/><name val="맑은 고딕"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF2C5FA8"/></patternFill></fill></fills><borders count="2"><border/><border><left style="thin"><color rgb="FFD0D7E1"/></left><right style="thin"><color rgb="FFD0D7E1"/></right><top style="thin"><color rgb="FFD0D7E1"/></top><bottom style="thin"><color rgb="FFD0D7E1"/></bottom></border></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="3"><xf/><xf fontId="1" fillId="2" borderId="1" applyFont="1" applyFill="1" applyBorder="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf><xf borderId="1" applyBorder="1"><alignment vertical="top" wrapText="1"/></xf></cellXfs></styleSheet>`]];
+  sheets.forEach((s,i)=>files.push([`xl/worksheets/sheet${i+1}.xml`,sheet(s[1])]));
+  const a=document.createElement("a");a.href=URL.createObjectURL(zip(files));a.download=fname+".xlsx";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1000);};})();
+const today=()=>new Date().toISOString().slice(0,10).replace(/-/g,"");
+const SK={"S":"수시","가":"정시 가군","나":"정시 나군","다":"정시 다군"};
+function xlUniv4(rows,label){const A=[["권역","시도","대학","국거국","특성화고 대상 전형","구분","전형명","정원","시기","모집인원","지원 자격","전형 방법","수능 최저","비고","근거"]];
+ rows.forEach(d=>{const J=d.전형||[];if(!J.length)A.push([d.권역,d.시도,d.대학,d.국거국?"O":"",d.특성화고전형?"있음":"없음","","","","","","","","",d.메모||"",""]);J.forEach(j=>A.push([d.권역,d.시도,d.대학,d.국거국?"O":"",d.특성화고전형?"있음":(d.재직자만?"재직자 전형만":"없음"),j.구분,j.전형명,j.정원,j.시기,j.모집인원,j.지원자격,j.전형방법,j.수능최저||"",j.비고||"",j.근거||""]));});
+ const B=[["권역","대학","캠퍼스(어디가)","전형(2026)","시기","모집단위","모집","경쟁률","충원","결과(50%컷/70%컷)"]];
+ rows.forEach(d=>(d.입결||[]).forEach(x=>x.rows.forEach(r=>{const c=r.split("|");B.push([d.권역,d.대학,x.캠퍼스,x.h,SK[c[0]]||c[0],c[1],c[2],c[3],c[4],c[5]]);})));
+ XL(`특성화고 대학가기_일반대_${label}_${today()}`,[["일반대 2028 전형",A],["2026 입시결과",B.length>1?B:[["자료 없음"]]]]);}
+function xlCollege(rows,label){const A=[["권역","시도","대학","특성화고 전형","전형명","모집단위","수업연한","모집시기","주간","야간","전형요소","지원가능 고교유형","지원 자격"]];
+ rows.forEach(d=>{if(!d.특성화고전형){A.push([d.권역,d.시도,d.대학,"없음","","","","","","","","",""]);return;}d.모집단위.forEach(u=>u.모집.forEach(s=>A.push([d.권역,d.시도,d.대학,"있음",d.전형명,u.모집단위,u.수업연한||"",s.시기,s.주간,s.야간,s.전형요소,d.지원가능고교유형,d.지원자격])));});
+ const B=[["권역","시도","대학","모집단위 수","모집인원","전형요소"]];rows.filter(d=>d.재직자전형).forEach(d=>B.push([d.권역,d.시도,d.대학,d.재직자전형.모집단위수,d.재직자전형.모집인원,d.재직자전형.전형요소]));
+ XL(`특성화고 대학가기_전문대_${label}_${today()}`,[["전문대 특성화고 전형",A],["재직자 전형",B]]);}
+
+/* 일반대 */
+function renderUniv4(d,i){
+  const J=d.전형||[];const tk=J.filter(j=>j.구분==="특성화고 특별전형"||j.구분==="기회균형(특성화고 포함)");
+  const tags=(d.특성화고전형?`<span class="tag ok">특성화고 대상 전형</span>`:(d.재직자만?`<span class="tag no">재직자 전형만</span>`:`<span class="tag no">해당 전형 없음</span>`))
+    +(J.some(j=>j.구분==="재직자 전형")?`<span class="tag blue">재직자 전형</span>`:"")
+    +(J.some(j=>j.구분==="조기취업형 계약학과")?`<span class="tag warm">조기취업형 계약학과</span>`:"")
+    +(J.some(j=>j.구분==="기회균형(특성화고 포함)")?`<span class="tag warm">기회균형(특성화고 포함)</span>`:"")
+    +(d.확인필요?`<span class="tag warn">확인 필요 항목</span>`:"");
+  const brief=J.length?`<ul>${J.map(j=>`<li><b>${esc(j.전형명)}</b> <span class="muted">${esc(j.시기)} · ${esc(String(j.모집인원).split("(")[0])}</span></li>`).join("")}</ul>`:`<span class="muted">${esc(d.메모||"2028 시행계획에서 특성화고 졸업(예정)자 대상 전형을 찾지 못했습니다.")}</span>`;
+  const more=J.map(j=>`<div class="jh">${esc(j.전형명)} <small>· ${esc(j.구분)} · ${esc(j.정원)} · ${esc(j.시기)}</small></div>
+    <table><tbody><tr><th>모집인원</th><td>${hl(j.모집인원)}</td></tr><tr><th>지원 자격</th><td>${hl(j.지원자격)}</td></tr><tr><th>전형 방법</th><td>${hl(j.전형방법)}</td></tr><tr><th>수능 최저</th><td>${hl(j.수능최저||"-")}</td></tr>${j.비고?`<tr><th>비고</th><td>${hl(j.비고)}</td></tr>`:""}<tr><th>근거</th><td class="muted">${esc(j.근거||"")}</td></tr></tbody></table>`).join("")+(d.메모&&J.length?`<p class="muted">${esc(d.메모)}</p>`:"")+resHTML(d.입결);
+  return card(d,i,{num:d.합계?`<b>${d.합계}명</b>특성화고 전형`:"",tags,brief,more:more||'<p class="muted">상세 내용이 없습니다.</p>'});
+}
+listView(document.getElementById("p-univ4"),"univ4",window.UNIV4||[],renderUniv4,{kgk:true,excel:xlUniv4,summary:(rows,reg)=>{
+  if(!rows.length)return"";const op=rows.filter(r=>r.특성화고전형);const has=g=>rows.filter(r=>(r.전형||[]).some(j=>j.구분===g)).length;
+  return `<div class="summary"><div class="stat"><b>${rows.length}</b><span>${reg===KGK?"국가거점국립대(캠퍼스)":"권역 내 일반대(캠퍼스)"}</span></div><div class="stat"><b>${op.length}</b><span>특성화고 대상 전형 있음</span></div><div class="stat"><b>${has("재직자 전형")}</b><span>재직자 전형 운영</span></div><div class="stat"><b>${has("조기취업형 계약학과")}</b><span>조기취업형 계약학과</span></div></div><p class="muted">※ 여러 캠퍼스를 한 시행계획으로 공표한 대학은 같은 내용이 캠퍼스마다 표시됩니다. 'T특성화고 2028 정시 정리 기준'으로 표시한 인원은 시행계획 원문 표에서 다시 확인이 필요합니다.</p>`;}});
+
+/* 전문대 */
+const sumObj=o=>Object.entries(o||{}).map(([k,v])=>`${k} ${v}`).join(" · ");
+function renderCollege(d,i){
+  const total=Object.values(d.모집인원합계||{}).reduce((a,b)=>a+b,0);
+  const tags=(d.특성화고전형?`<span class="tag ok">특성화고 전형(정원 내)</span>`:`<span class="tag no">특성화고 전형 없음*</span>`)+(d.재직자전형?`<span class="tag blue">재직자 전형</span>`:"");
+  const brief=d.특성화고전형?`<ul><li>모집단위 ${d.모집단위.length}개 · ${esc(sumObj(d.모집인원합계))}</li><li class="muted">지원 가능 고교: ${esc(d.지원가능고교유형)}</li></ul>`:`<span class="muted">* 전문대학포털 2028 자료에 '특성화고' 전형으로 등록된 모집이 없습니다. 일반전형 등으로는 지원할 수 있으며, 대학 자체 기준 전형 포함 여부는 모집요강 확인이 필요합니다.</span>`;
+  let more="";
+  if(d.특성화고전형){more+=`<div class="jh">지원 자격</div><div class="qual">${esc(d.지원자격)}</div>${d.비고?`<p class="muted">※ ${esc(d.비고)}</p>`:""}
+    <div class="jh">모집단위별 모집인원·전형요소 <small>(${esc(d.전형명)})</small></div>
+    <table><thead><tr><th>모집단위</th><th>연한</th><th>시기</th><th>인원</th><th>전형요소(%)</th></tr></thead><tbody>
+    ${d.모집단위.map(u=>u.모집.map((s,k)=>`<tr>${k===0?`<td rowspan="${u.모집.length}">${esc(u.모집단위)}</td><td rowspan="${u.모집.length}">${u.수업연한?u.수업연한+"년":"-"}</td>`:""}<td>${s.시기}</td><td class="n">${s.주간}${s.야간?` (+야 ${s.야간})`:""}</td><td>${esc(s.전형요소)}</td></tr>`).join("")).join("")}</tbody></table>`;}
+  if(d.재직자전형){const j=d.재직자전형;more+=`<div class="jh">특성화고 등을 졸업한 재직자 전형 <small>(정원 외)</small></div><div class="muted">모집단위 ${j.모집단위수}개 · ${esc(j.모집인원)} · 전형요소 ${esc(j.전형요소)}<br>※ 산업체 재직 경력 등 세부 자격은 대학 모집요강을 확인하세요.</div>`;}
+  return card(d,i,{num:d.특성화고전형?`<b>${total}명</b>특성화고 전형`:"",tags,brief,more:more||'<p class="muted">상세 내용이 없습니다.</p>'});
+}
+listView(document.getElementById("p-college"),"college",window.COLLEGE||[],renderCollege,{kgk:false,excel:xlCollege,summary:rows=>{
+  if(!rows.length)return"";const op=rows.filter(r=>r.특성화고전형);const tot=op.reduce((a,r)=>a+Object.values(r.모집인원합계).reduce((x,y)=>x+y,0),0);
+  return `<div class="summary"><div class="stat"><b>${rows.length}</b><span>권역 내 전문대학</span></div><div class="stat"><b>${op.length}</b><span>특성화고 전형 운영</span></div><div class="stat"><b>${tot.toLocaleString()}</b><span>특성화고 전형 모집인원 합계</span></div><div class="stat"><b>${rows.filter(r=>r.재직자전형).length}</b><span>재직자 전형 운영</span></div></div>`;}});
+
+/* 2026 입시결과 */
+function resHTML(list){if(!list||!list.length)return"";
+ const sk={"S":"수시","가":"정시 가","나":"정시 나","다":"정시 다"};
+ const multi=new Set(list.map(x=>x.캠퍼스)).size>1;
+ const groups=list.map(x=>`<h5>${multi?esc(x.캠퍼스)+" · ":""}${esc(x.h)}</h5><table><thead><tr><th>시기</th><th>모집단위</th><th>모집</th><th>경쟁률</th><th>충원</th><th>${x.유형==="S"?"수능 결과 (50%컷/70%컷)":"학생부 결과 (50%컷/70%컷)"}</th></tr></thead><tbody>${x.rows.map(r=>{const c=r.split("|");return `<tr><td>${esc(sk[c[0]]||c[0])}</td><td>${esc(c[1])}</td><td>${esc(c[2])}</td><td>${esc(c[3])}</td><td>${esc(c[4])}</td><td>${esc(c[5])}</td></tr>`}).join("")}</tbody></table>`).join("");
+ return `<div class="jh">2026학년도 입시결과 <small>· 어디가 「전형 평가기준 및 전년도 결과공개」(2027학년도 공개분)</small></div><div class="res"><div class="note">2026학년도 결과는 <b>9등급제</b> 성적입니다. 2028학년도는 5등급제이고 전형·모집단위가 바뀐 대학도 있으니 참고용으로만 보세요. '미제출'은 대학이 공개하지 않은 경우(모집인원 3명 이하 등), '-'는 원문에 값이 없는 경우입니다. 경쟁률 '0'도 원문 표기 그대로입니다. '공개값 없음(1로 표기)'은 어디가에 등급·환산이 모두 1로만 올라 있어 실제 성적으로 볼 수 없는 경우이고, 모집 0·경쟁률 0인 모집단위는 줄여서 표시했습니다(권역 확장분). 등급은 50%컷/70%컷, 환산은 대학별 환산점수입니다.</div>${groups}</div>`;}
+
+/* 특성화고 전형 없는 대학 */
+(function(){const el=document.getElementById("p-none");const U=window.UNIV4||[],C=window.COLLEGE||[];
+ const regs=[...REGIONS];let h=`<h2 style="color:var(--navy)">특성화고 전형이 없는 대학</h2><p class="muted">2028학년도 시행계획(일반대)과 전문대학포털(전문대) 기준으로 특성화고 졸업(예정)자만 지원하는 전형이 확인되지 않은 대학입니다. 이 대학들도 일반전형 등 다른 전형으로는 지원할 수 있습니다. 정리를 마친 권역만 표시합니다.</p>`;
+ regs.forEach(r=>{const u=U.filter(d=>d.권역===r&&!d.특성화고전형),c=C.filter(d=>d.권역===r&&!d.특성화고전형);if(!READY.univ4.includes(r)&&!READY.college.includes(r))return;
+  h+=`<div class="none-sec"><h3>${r}</h3><table><thead><tr><th style="width:110px">구분</th><th>대학</th></tr></thead><tbody>
+  <tr><td>일반대<br><span class="muted">해당 전형 없음</span></td><td>${u.filter(d=>!d.재직자만).map(d=>esc(d.대학)).join(", ")||"-"}</td></tr>
+  <tr><td>일반대<br><span class="muted">재직자 전형만</span></td><td>${u.filter(d=>d.재직자만).map(d=>esc(d.대학)).join(", ")||"-"}</td></tr>
+  <tr><td>전문대<br><span class="muted">특성화고 전형 없음</span></td><td>${READY.college.includes(r)?(c.map(d=>esc(d.대학)).join(", ")||"-"):"정리 중"}</td></tr></tbody></table></div>`;});
+ el.innerHTML=`<div class="toolbar"><button class="btn" onclick="window.print()">🖨 이 메뉴 인쇄</button><button class="xbtn" id="xnone">⬇ 엑셀</button></div>`+h;
+ document.getElementById("xnone").onclick=()=>{const A=[["권역","구분","대학"]];regs.forEach(r=>{U.filter(d=>d.권역===r&&!d.특성화고전형).forEach(d=>A.push([r,d.재직자만?"일반대(재직자 전형만)":"일반대(해당 전형 없음)",d.대학]));if(READY.college.includes(r))C.filter(d=>d.권역===r&&!d.특성화고전형).forEach(d=>A.push([r,"전문대(특성화고 전형 없음)",d.대학]));});XL(`특성화고 전형 없는 대학_${today()}`,[["전형 없는 대학",A]]);};})();
+
+/* 계약학과 */
+(function(){const el=document.getElementById("p-contract");const C=window.CONTRACT||{rows:[],intro:""};
+  el.innerHTML=`<div class="toolbar"><button class="btn" onclick="window.print()">🖨 이 메뉴 인쇄</button><button class="xbtn" id="xct">⬇ 엑셀</button></div>`+(C.intro||"")+(C.rows.length?`<div class="grid">${C.rows.map((r,i)=>`<div class="card c${(i*3)%8}"><div class="top"><div class="mono">${mono(r.대학)}</div><div><div class="nm">${esc(r.대학)}</div><div class="meta">${esc(r.권역)}</div></div><div class="num"><b>${esc(r.인원)}</b>모집</div></div>
+  <div class="brief"><b>${esc(r.학과)}</b></div><div class="more"><table><tbody><tr><th>모집단위</th><td>${hl(r.학과)}</td></tr><tr><th>지원 자격</th><td>${hl(r.자격)}</td></tr><tr><th>전형 방법</th><td>${hl(r.방법)}</td></tr><tr><th>근거</th><td class="muted">${esc(r.근거)}</td></tr></tbody></table></div></div>`).join("")}</div>`:`<div class="empty">정리 중입니다.</div>`);
+  document.getElementById("xct").onclick=()=>{const A=[["대학","시도","모집단위","모집인원","지원 자격","전형 방법","근거"]];C.rows.forEach(r=>A.push([r.대학,r.권역,r.학과,r.인원,r.자격,r.방법,r.근거]));XL(`조기취업형 계약학과_${today()}`,[["조기취업형 계약학과",A]]);};
+})();
+</script>
+</body>
+</html>
